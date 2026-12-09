@@ -3,281 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solar Solutions</title>
-    
-    <!-- Importing Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
-
+    <title>Solar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
     <style>
-        /* =========================================
-           BRANDING & VARIABLES
-           ========================================= */
         :root {
             --deep-teal: #06282C;
-            --teal: #0E4A50;
-            --green: #0B6B5A;
-            --mint-accent: #3DDC97;
-            --light: #EEF6F3;
-            --white: #FFFFFF;
-            
-            --font-heading: 'Unbounded', sans-serif; /* Same as Logo */
+            --mint: #3DDC97;
+            --font-head: 'Unbounded', sans-serif;
             --font-body: 'Manrope', sans-serif;
         }
-
-        /* =========================================
-           RESET & GLOBAL
-           ========================================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--light);
-            color: var(--deep-teal);
-            overflow-x: hidden;
-        }
-
-        a { text-decoration: none; color: inherit; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: var(--deep-teal); color: white; }
+        a { text-decoration: none; color: white; }
         ul { list-style: none; }
 
-        /* =========================================
-           HEADER / NAVIGATION
-           ========================================= */
+        /* Header */
         header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
+            position: absolute; top: 0; left: 0; width: 100%;
+            padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 10;
         }
-
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            color: var(--mint-accent);
-        }
-
-        nav ul {
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--white);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--mint-accent);
-        }
-
-        /* Language Dropdown */
-        .lang-selector {
-            position: relative;
-            cursor: pointer;
-        }
-
+        .logo { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
+        .logo span { color: var(--mint); }
+        nav ul { display: flex; gap: 2rem; }
+        nav a { font-weight: 500; font-size: 0.95rem; }
         .lang-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--white);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-family: var(--font-body);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; cursor: pointer;
         }
 
-        .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 120%;
-            background-color: var(--deep-teal);
-            min-width: 120px;
-            border-radius: 8px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-            overflow: hidden;
-            border: 1px solid var(--teal);
-        }
-
-        .dropdown-content a {
-            color: var(--white);
-            padding: 12px 16px;
-            display: block;
-            font-size: 0.9rem;
-        }
-
-        .dropdown-content a:hover {
-            background-color: var(--teal);
-            color: var(--mint-accent);
-        }
-
-        .lang-selector:hover .dropdown-content {
-            display: block;
-        }
-
-        /* =========================================
-           HERO SECTION
-           ========================================= */
+        /* Hero */
         .hero {
-            height: 100vh;
-            width: 100%;
-            /* Using the image you provided */
-            background-image: url('hero-bg.jpg'); 
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            display: flex;
-            align-items: center; 
-            padding: 0 5%;
+            height: 100vh; width: 100%;
+            background: url('hero-bg.jpg') center/cover no-repeat;
+            position: relative; display: flex; align-items: center; padding: 0 5%;
         }
-
-        /* The Dark Overlay - Simple black, 50% opacity (0.5) to make it "a little dark" */
-        /* If you strictly want 5%, change 0.5 to 0.05 */
+        /* Dark overlay */
         .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5); 
-            z-index: 1;
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.5); z-index: 1;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            color: var(--white);
-        }
-
-        /* Title Styling */
-        .hero h1 {
-            font-family: var(--font-heading); /* Same font as SOLAR logo */
-            font-weight: 700;
-            font-size: 3.5rem; /* Reduced size */
-            line-height: 1.2;
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        
+        h1 {
+            font-family: var(--font-head); font-size: 3.5rem; line-height: 1.2;
             margin-bottom: 1.5rem;
-            color: var(--white);
+        }
+        h1 span { color: var(--mint); }
+        
+        .sub-text { color: var(--mint); font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; display: block; }
+        .hero p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; max-width: 600px; color: #e5e7eb; }
+        
+        .btn {
+            background: white; color: var(--deep-teal); padding: 16px 32px;
+            border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
         }
 
-        .hero h1 .highlight {
-            color: var(--mint-accent);
-        }
-
-        /* The Mint Text (Devis 100%...) */
-        .hero-sub-highlight {
-            color: var(--mint-accent);
-            font-family: var(--font-body);
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* The Main Paragraph */
-        .hero p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            color: #e5e7eb; 
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--white); /* White button looks clean on dark bg */
-            color: var(--deep-teal);
-            padding: 16px 32px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            font-family: var(--font-body);
-            transition: transform 0.3s ease, background-color 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            background-color: var(--mint-accent);
-        }
-
-        /* =========================================
-           RESPONSIVE (MOBILE)
-           ========================================= */
+        /* Mobile */
         @media (max-width: 768px) {
-            header {
-                padding: 1.5rem 5%;
-            }
-            
-            nav {
-                display: none; /* Hide nav links on mobile for now, usually becomes a hamburger menu */
-            }
-
-            .hero {
-                align-items: flex-end; /* Push content to bottom like the example */
-                padding-bottom: 4rem;
-            }
-
-            .hero-content {
-                width: 100%;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem; /* Smaller title for mobile */
-                margin-bottom: 1rem;
-            }
-
-            .hero-sub-highlight {
-                font-size: 0.9rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-                margin-bottom: 1.5rem;
-            }
+            nav { display: none; }
+            .hero { align-items: flex-end; padding-bottom: 4rem; }
+            h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+            .sub-text { font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
-        <div class="logo">
-            SOLAR<span>.</span>
-        </div>
-        
+        <div class="logo">SOLAR<span>.</span></div>
         <nav>
             <ul>
                 <li><a href="#">Accueil</a></li>
@@ -288,38 +81,19 @@
                 <li><a href="#">Contact</a></li>
             </ul>
         </nav>
-
-        <div class="lang-selector">
-            <div class="lang-btn">
-                FR ▾
-            </div>
-            <div class="dropdown-content">
-                <a href="#">Français</a>
-                <a href="#">English</a>
-                <a href="#">Español</a>
-            </div>
-        </div>
+        <div class="lang-btn">FR ▾</div>
     </header>
 
-    <!-- HERO SECTION -->
     <section class="hero">
         <div class="hero-content">
-            
-            <!-- Title split into 3 lines -->
             <h1>
                 Réduisez votre facture<br>
                 d'électricité<br>
-                de <span class="highlight">75%</span>
+                de <span>75%</span>
             </h1>
-
-            <!-- Mint text placed BEFORE the paragraph -->
-            <span class="hero-sub-highlight">Devis 100% gratuit – Installation en 7 jours – Garantie 25 ans</span>
-
-            <!-- Main paragraph -->
+            <span class="sub-text">Devis 100% gratuit – Installation en 7 jours – Garantie 25 ans</span>
             <p>Économisez sur vos factures d'électricité avec nos systèmes d'énergie renouvelable premium. Garantie 25 ans incluse.</p>
-            
-            <!-- Button without arrow -->
-            <button class="cta-button">Devis 100% gratuit</button>
+            <button class="btn">Devis 100% gratuit</button>
         </div>
     </section>
 
